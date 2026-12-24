@@ -1,0 +1,51 @@
+# Who can see and change what. Anything not listed here is invisible and cannot be changed.
+# Edit this file to fit your own database. No code changes are needed.
+
+[limits]
+rows = 100      # most rows one question can return
+seconds = 2     # longest one question can run
+
+[approval]
+own_requests = false   # may an approver approve a change they asked for themselves?
+
+[sign_in]
+# Apps may only send people back to these addresses after they sign in.
+redirect_hosts = ["localhost", "127.0.0.1", "claude.ai", "claude.com", "chatgpt.com"]
+
+# Each table people may use, with the column that identifies a row.
+# staff_pay exists in the sample database but is left out on purpose.
+[tables]
+customers = "id"
+orders = "id"
+invoices = "id"
+
+[roles.sales.read]
+customers = ["id", "name", "company", "city", "status", "notes"]
+orders = ["id", "customer_id", "item", "quantity", "status", "ordered_on"]
+
+[roles.sales.change]
+customers = ["city", "status", "notes"]
+
+[roles.sales.add]
+customers = ["name", "company", "city", "email", "phone", "status", "notes"]
+
+[roles.finance.read]
+customers = ["id", "name", "company", "city", "email", "phone", "status", "notes"]
+orders = ["id", "customer_id", "item", "quantity", "status", "ordered_on"]
+invoices = ["id", "customer_id", "amount", "due_on", "status", "paid_on"]
+
+[roles.finance.change]
+invoices = ["due_on", "status", "paid_on"]
+
+[roles.manager]
+approve = true
+
+[roles.manager.read]
+customers = ["id", "name", "company", "city", "email", "phone", "status", "notes"]
+orders = ["id", "customer_id", "item", "quantity", "status", "ordered_on"]
+invoices = ["id", "customer_id", "amount", "due_on", "status", "paid_on"]
+
+[roles.manager.change]
+customers = ["name", "company", "city", "email", "phone", "status", "notes"]
+orders = ["quantity", "status"]
+invoices = ["due_on", "status", "paid_on"]

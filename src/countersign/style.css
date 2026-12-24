@@ -1,0 +1,37 @@
+:root { color-scheme: light dark; --ink: #1c2321; --soft: #5d6965; --line: #d9dedb; --paper: #f6f7f5; --card: #fff;
+  --yes: #17603f; --no: #9b2c1f; --was: #fbe9e5; --will: #e2f2e9; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8ecea; --soft: #9daaa5; --line: #36403c; --paper: #141816;
+  --card: #1d2320; --yes: #2d8a5f; --no: #e08a7d; --was: #41241f; --will: #183a2a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); background: var(--card); }
+header > div, main { max-width: 860px; margin: 0 auto; padding: 16px 20px; }
+header > div { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+header strong { font-size: 18px; margin-right: auto; }
+a { color: inherit; }
+h1 { font-size: 26px; line-height: 1.25; margin: 20px 0 4px; }
+h2 { font-size: 18px; margin: 36px 0 12px; }
+p { margin: 6px 0; }
+.soft { color: var(--soft); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin: 16px 0; }
+.card h3 { margin: 0; font-size: 18px; }
+.narrow { max-width: 460px; margin: 48px auto; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+th { text-align: left; font-weight: 600; color: var(--soft); }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+td.was { background: var(--was); }
+td.will { background: var(--will); font-weight: 600; }
+.log td:not(.detail), .log th { white-space: nowrap; }
+.log .detail { font-size: 14px; min-width: 260px; }
+.log b { color: var(--soft); font-weight: 600; }
+form.inline { display: inline; }
+label { display: block; font-weight: 600; margin: 16px 0 6px; }
+input[type=password] { width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: var(--paper);
+  border: 1px solid var(--soft); border-radius: 6px; }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 20px; margin: 14px 8px 0 0; border-radius: 6px;
+  border: 1px solid var(--soft); background: transparent; color: var(--ink); cursor: pointer; }
+button.yes { background: var(--yes); border-color: var(--yes); color: #fff; }
+header button { min-height: 0; margin: 0; padding: 4px 12px; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--yes); outline-offset: 2px; }
+.error { color: var(--no); font-weight: 600; }
